@@ -1,5 +1,14 @@
 # MDRS analysis pipeline (Python)
 
+## Project Status
+
+⚠️ Research Prototype
+
+This project demonstrates an MDRS-style workflow for particle morphology analysis, Raman spectral classification, QC screening, batch comparison, and automated reporting.
+
+The pipeline has been tested only on synthetic datasets and has not been validated using real MDRS instrument data.
+
+
 Batch analysis of Morphologically-Directed Raman Spectroscopy (MDRS) style data:
 micrographs -> particle size/shape; Raman spectra -> chemical class (e.g. API vs excipient);
 linked per particle, with ratio maps, QC alerts, an Excel workbook and a PDF report per batch.
@@ -60,11 +69,18 @@ train_model.py, make_demo_data.py, run_pipeline.py (main).
 * **Reference library**: one sub-folder per class, e.g. `refs/API/*.csv`, `refs/Excipient/*.csv`.
 * **Batches**: one sub-folder per batch, each holding its micrographs and spectra.
 
-## Limitations - please read
-* Tested only on **synthetic** data. The synthetic spectra are easy to separate, so the 100 % classification there says nothing about
-  real data; validate on your own independent reference measurements.
-* Vendor/proprietary formats (Renishaw WiRE, ENVI, Malvern project files) are not read: export to CSV/TXT. `.spc` relies on the optional
-  `spc-spectra` package and is untested on real files.
-* Segmentation assumes reasonably uniform contrast; overlapping or out-of-focus particles need tuned settings.
-* `.joblib` model files are Python pickles: only load files you created or trust.
-* Not included: GUI, standalone/Docker build, parallel processing. Not validated for regulatory (e.g. 21 CFR Part 11) use.
+## Limitations
+
+Please read these limitations before using the pipeline.
+
+- **Synthetic data only:** The workflow has been tested only on synthetic datasets. The demo spectra are intentionally well separated, so high classification accuracy on the synthetic examples should not be interpreted as indicative of performance on real MDRS data.
+
+- **File formats:** Proprietary vendor formats (e.g. Renishaw WiRE, ENVI, Malvern project files) are not supported directly and must be exported to CSV/TXT format. Optional `.spc` support relies on the `spc-spectra` package and has not been validated on real datasets.
+
+- **Image segmentation:** The segmentation workflow assumes reasonably uniform image contrast. Overlapping particles, agglomerates, debris, poor focus, or uneven illumination may require parameter tuning or alternative image-processing approaches.
+
+- **Model files:** Saved `.joblib` models use Python pickle serialization. Only load model files that you created yourself or obtained from trusted sources.
+
+- **Regulatory status:** This project is intended for research, evaluation, and educational purposes only. It does not include audit trails, electronic signatures, Part 11 compliance, validation documentation, or other controls required for regulated environments.
+
+- **Not currently included:** GUI, Docker image, parallel processing, cloud deployment, database integration, or enterprise validation framework.
