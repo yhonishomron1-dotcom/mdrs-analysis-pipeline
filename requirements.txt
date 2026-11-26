@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+scikit-image
+scikit-learn
+matplotlib
+openpyxl
+reportlab
+pillow
+# optional, for .spc spectra (untested):
+# spc-spectra
